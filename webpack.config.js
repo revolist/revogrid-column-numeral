@@ -5,14 +5,14 @@ const libraryName = 'revo-column-number';
 const common = {
   mode: 'production',
   entry: {
-    [libraryName]: './src/index.ts'
+    [libraryName]: './src/index.ts',
   },
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].js',
     library: libraryName,
     libraryTarget: 'umd',
-    umdNamedDefine: true
+    umdNamedDefine: true,
   },
   externals: [
     'numbro',
@@ -21,7 +21,7 @@ const common = {
     /^@revolist\/revogrid\//,
   ],
   resolve: {
-    extensions: [ '.tsx', '.ts', '.js' ],
+    extensions: ['.tsx', '.ts', '.js'],
   },
   module: {
     rules: [
@@ -34,24 +34,26 @@ const common = {
   },
 };
 
-
-module.exports = [{
-  ...common,
-  output: {
-    path: path.resolve(__dirname, './dist'),
-    filename: '[name].umd.cjs',
-    library: libraryName,
-    libraryTarget: 'umd',
-    umdNamedDefine: true,
+module.exports = [
+  {
+    ...common,
+    output: {
+      path: path.resolve(__dirname, './dist'),
+      filename: '[name].umd.cjs',
+      library: libraryName,
+      libraryTarget: 'umd',
+      umdNamedDefine: true,
+    },
   },
-}, {
-  ...common,
-  output: {
-    path: path.resolve(__dirname, './dist'),
-    filename: '[name].mjs',
-    libraryTarget: 'module',
+  {
+    ...common,
+    output: {
+      path: path.resolve(__dirname, './dist'),
+      filename: '[name].mjs',
+      libraryTarget: 'module',
+    },
+    experiments: {
+      outputModule: true, // Enables experimental support for ESM output
+    },
   },
-  experiments: {
-    outputModule: true // Enables experimental support for ESM output
-  },
-}];
+];
