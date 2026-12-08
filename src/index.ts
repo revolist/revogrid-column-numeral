@@ -24,7 +24,12 @@ class EditCell extends TextEditor {
   private initializeDraft(): void {
     const input = this.editInput;
     const value = this.editCell?.val;
-    if (this.initialDraft || !input || typeof value !== 'number' || !Number.isFinite(value)) {
+    if (
+      this.initialDraft ||
+      !input ||
+      typeof value !== 'number' ||
+      !Number.isFinite(value)
+    ) {
       return;
     }
 
@@ -61,8 +66,7 @@ export default class NumberColumnType implements ColumnType {
   constructor(
     private readonly numberFormat = defaultFormat,
     private emitter?: (event: string, instance: Numeral) => void,
-  ) {
-  }
+  ) {}
   editor = EditCell;
   columnProperties = (): CellProps => ({ class: { ['align-center']: true } });
 
